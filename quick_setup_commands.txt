@@ -1,0 +1,15 @@
+# Run setup script
+python scripts/setup_environment.py
+
+# Or manually:
+# 1. Create all __init__.py files
+find src tests pipelines scripts -type d -exec touch {}/__init__.py \;
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Run tests
+pytest tests/ -v
+
+# 4. Test pipeline
+python scripts/test_pipeline.py

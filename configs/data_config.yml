@@ -1,0 +1,37 @@
+# Data Configuration
+
+data_sources:
+  kaggle:
+    enabled: true
+    datasets:
+      - credit_risk: 'brycecf/give-me-some-credit-dataset'
+      - fraud: 'mlg-ulb/creditcardfraud'
+      - churn: 'shubh0799/churn-modelling'
+  
+  local:
+    raw_path: 'data/raw'
+    processed_path: 'data/processed'
+    features_path: 'data/features'
+
+data_loading:
+  file_formats:
+    - csv
+    - excel
+    - parquet
+  
+  csv_params:
+    encoding: 'utf-8'
+    sep: ','
+    low_memory: false
+
+data_validation:
+  max_missing_threshold: 0.5
+  min_samples: 100
+  check_duplicates: true
+  check_dtypes: true
+
+data_splitting:
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  stratify: true

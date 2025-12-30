@@ -1,0 +1,104 @@
+# Complete Pipeline Configuration
+
+project:
+  name: "Fintech ML Pipeline"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  features_path: "data/features"
+  test_size: 0.2
+  validation_size: 0.1
+
+preprocessing:
+  handle_nulls: true
+  null_strategy: "mean"  # mean, median, mode, drop
+  
+  remove_duplicates: true
+  
+  encode_categorical: true
+  encoding_method: "onehot"  # onehot, label
+  
+  handle_outliers: true
+  outlier_method: "iqr"  # iqr, zscore
+  outlier_threshold: 1.5  # IQR multiplier or Z-score threshold
+  
+  scale_features: true
+  scaling_method: "standard"  # standard, minmax, robust
+
+balancing:
+  handle_imbalance: true
+  method: "smote"  # smote, oversample, undersample
+  imbalance_threshold: 1.5
+
+feature_engineering:
+  feature_selection: true
+  selection_method: "mutual_info"  # mutual_info, f_test, correlation
+  n_features: 20
+
+models:
+  linear_regression:
+    enabled: true
+    params:
+      fit_intercept: true
+  
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 10
+      random_state: 42
+      n_jobs: -1
+  
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      random_state: 42
+      n_jobs: -1
+
+optimization:
+  use_grid_search: true
+  cv_folds: 5
+  n_jobs: -1
+  
+  linear_regression_grid:
+    fit_intercept: [true, false]
+  
+  random_forest_grid:
+    n_estimators: [50, 100, 200]
+    max_depth: [5, 10, 15]
+    min_samples_split: [2, 5]
+  
+  xgboost_grid:
+    n_estimators: [50, 100, 200]
+    max_depth: [3, 6, 9]
+    learning_rate: [0.01, 0.1, 0.3]
+
+evaluation:
+  regression_metrics:
+    - rmse
+    - mae
+    - r2
+    - mape
+  
+  classification_metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+
+output:
+  models_path: "models"
+  logs_path: "logs"
+  plots_path: "outputs/plots"
+  reports_path: "outputs/reports"
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
